@@ -11,6 +11,7 @@ import React, {
 } from "react";
 import { createPortal } from "react-dom";
 
+import { getSelectTitle } from "../utils/selectTitle";
 import { updateDropDown } from "../utils/updateDropDown";
 import { className } from "../utils/className";
 import clickOutsideService from "../services/clickOutsideService";
@@ -112,17 +113,10 @@ export default function Select({
     }
   }, [open]);
 
-  const titleElement = useMemo(() => {
-    if (value) {
-      const option: SelectOption = options.find((option: SelectOption) => {
-        return option.value === value;
-      });
-      if (option) {
-        return option.title;
-      }
-    }
-    return placeholder;
-  }, [value, options, placeholder]);
+  const titleElement = useMemo(
+    () => getSelectTitle(value, options, placeholder),
+    [value, options, placeholder],
+  );
 
   const handleOptionClick = useCallback(
     (event: MouseEvent<HTMLDivElement>) => {
